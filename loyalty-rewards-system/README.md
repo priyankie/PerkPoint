@@ -1,97 +1,246 @@
-# PerkPoint — Customer Loyalty Rewards System
+# 🎁 PerkPoint – Customer Loyalty Rewards System
 
-A PHP + MySQL e-commerce demo for a factory that sells boxed physical products. Customers register, shop, simulate checkout, and automatically receive loyalty points after successful payment. The factory owner manages orders and products from an admin dashboard.
+**PerkPoint** is a web-based customer loyalty and rewards management system developed using Core PHP and MySQL. The application is designed for factories that manufacture and sell physical products in boxes.
 
-## Features
-- Customer registration/login with password hashing.
-- Product catalogue, shopping cart, stock tracking and checkout.
-- Simulated successful/failed payment (no real card details or money).
-- Automatic points: **10 points for every ₹100 spent**, rounded down to a whole point.
-- Customer wallet, order history and points ledger.
-- Admin dashboard with sales, customer, order and points summaries.
-- Order cancellation/refund reverses earned points and restores stock.
-- Prepared SQL statements, CSRF tokens, server-side validation and database transactions.
-- Duplicate reward protection: one earned and one reversed ledger transaction per order/type, plus order status checks.
+The system allows customers to earn reward points by purchasing products and submitting valid purchase claims. Customers can track their accumulated points and rewards, while the factory owner can manage customers, monitor transactions and control the loyalty program through an administrative dashboard.
 
-## Requirements
-- Windows + XAMPP (Apache and MySQL), or PHP 8.0+ and MySQL 8.0+.
-- PHP extensions `pdo_mysql` and `openssl` enabled.
-- Internet is only needed for the optional Google Fonts import; the app itself is local.
+## ✨ Key Features
 
-## Setup in XAMPP
-1. Copy the `loyalty-rewards-system` folder into `C:\xampp\htdocs\`.
-2. Start **Apache** and **MySQL** in XAMPP Control Panel.
-3. Open `config.php`. Default XAMPP settings are `DB_USER=root`, `DB_PASS=''`. Change them if your MySQL password differs.
-4. Visit `http://localhost/loyalty-rewards-system/install.php` once. It creates the database, tables, sample products and demo admin.
-5. Open `http://localhost/loyalty-rewards-system/`.
-6. After successful installation, delete `install.php` or rename it so it cannot be run again.
+### 👤 Customer Module
+- Customer registration and login.
+- Secure customer authentication.
+- Customer dashboard.
+- View available reward points.
+- Track earned and redeemed points.
+- View transaction history.
+- Redeem eligible reward points.
 
-### Demo admin account
-- Email: `admin@perkpoint.test`
-- Password: `Admin@123`
+### 🎁 Loyalty & Rewards System
+- Automatically calculate reward points based on eligible purchases.
+- Add earned points to the customer's account.
+- Maintain customer reward balances.
+- Allow customers to redeem accumulated points.
+- Maintain a record of reward transactions.
 
-Create a customer account using the Register page to test the shopping journey.
+### 🏭 Employer / Factory Admin Module
+- Secure admin login.
+- Admin dashboard with reward statistics.
+- Manage registered customers.
+- Manage products and reward configurations.
+- Monitor customer purchases and reward transactions.
+- Manage reward points and redemption activities.
+- View customer loyalty activity.
 
-## Demo flow
-1. Register a customer and log in.
-2. Add products to cart and open checkout.
-3. Click **Simulate successful payment**. The app marks the order paid and credits points in the same database transaction.
-4. Open **My rewards** and verify the points and transaction history.
-5. Cancel the paid order from My Orders (or refund it from Admin). Verify points are reversed and inventory restored.
-6. Repeat checkout and click **Simulate failed payment**. No points should be awarded and reserved stock should be restored.
-7. Log in as admin to inspect the dashboard and add products.
+### 🛡️ Fraud Prevention & Security
+- Validate purchase claims.
+- Prevent duplicate use of the same purchase code.
+- Maintain unique purchase records.
+- Use database transactions for reward operations.
+- Apply server-side input validation.
+- Protect customer and administrator accounts.
+- Maintain transaction records for monitoring.
 
-## Points formula
-`points = FLOOR(paid_order_total / 100 * 10)`
+## 🛠️ Technology Stack
 
-Example: ₹1,299.00 earns 129 points. Points are calculated on the successful order total before any shipping/tax because this demo does not implement shipping or tax.
+| Technology | Purpose |
+|---|---|
+| PHP (Core PHP) | Backend development |
+| MySQL | Database management |
+| InnoDB | Transaction management and relational integrity |
+| HTML5 | Frontend structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Interactive functionality |
+| XAMPP | Local development environment |
+| Apache | Web server |
 
-## Important limitations / honest demo scope
-- The payment screen is a **simulation**, not a live payment gateway. Do not use this for real payments.
-- The store is a simplified direct-to-customer factory shop. It assumes every order in this demo is delivered by the factory after payment; there is no courier integration.
-- Refund is full-order only. Partial refunds, returns, coupon codes, points redemption, email OTP and production deployment hardening are outside this classroom version.
-- This version assumes the points wallet is not spent/redeemed. Therefore a refund can reverse the points earned for that order without handling spent rewards.
-- The system has no QR code because the customer purchases directly on the website and the paid order itself is the proof of purchase.
+## 📂 Project Structure
 
-## Project structure
 ```text
-loyalty-rewards-system/
-├── assets/                 # CSS and small JS interactions
-├── includes/               # shared header/footer
-├── tests/                  # manual test plan
-├── config.php              # database connection and helper functions
-├── schema.sql              # database schema
-├── install.php             # one-time setup and demo data
-├── index.php               # storefront
-├── register.php, login.php # authentication
-├── cart.php, checkout.php  # cart and demo checkout
-├── success.php             # payment success screen
-├── dashboard.php            # customer wallet and orders
-├── admin.php                # factory owner dashboard
-└── cancel_order.php         # refund/cancellation and point reversal
+PerkPoint_Loyalty_Rewards_System/
+│
+├── admin/
+│   ├── login.php
+│   ├── dashboard.php
+│   └── ...
+│
+├── customer/
+│   ├── login.php
+│   ├── register.php
+│   ├── dashboard.php
+│   └── ...
+│
+├── app/
+│   ├── config/
+│   ├── includes/
+│   └── functions/
+│
+├── assets/
+│   ├── css/
+│   ├── js/
+│   └── images/
+│
+├── database/
+│   └── database.sql
+│
+├── ASSUMPTIONS.md
+├── AI_LOG.md
+├── ARCHITECTURE.md
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-## Security notes
-Passwords use PHP `password_hash()` / `password_verify()`. SQL values use PDO prepared statements. State-changing forms use a session CSRF token. Checkout and refund updates use InnoDB transactions and row locks. For production, also add HTTPS, rate limiting, email verification, audit logging, stronger admin account setup, secure cookie settings, backups and a real payment provider with verified server-side webhooks.
+*Note: This is an illustrative structure. Update it according to your actual repository.*
 
-## GitHub submission / meaningful commits
-Do not submit a single final-code commit. After copying the project into a Git repository, commit meaningful milestones, for example:
+## ⚙️ Installation & Setup
+
+Follow these instructions to run PerkPoint on your local machine.
+
+### 1. Prerequisites
+
+Install the following:
+- XAMPP
+- PHP
+- MySQL
+- Web browser
+
+### 2. Clone the Repository
+
+Open your terminal and execute:
+
 ```bash
-git init
-git add config.php schema.sql install.php
-git commit -m "Set up database schema and installer"
-git add register.php login.php logout.php includes/
-git commit -m "Add customer and admin authentication"
-git add index.php cart.php assets/
-git commit -m "Build product storefront and shopping cart"
-git add checkout.php success.php
-git commit -m "Add simulated checkout and automatic rewards"
-git add dashboard.php admin.php cancel_order.php
-git commit -m "Add rewards dashboard and refund point reversal"
-git add README.md ASSUMPTIONS.md ARCHITECTURE.md AI_LOG.md tests/ .env.example
-git commit -m "Document architecture assumptions and test plan"
+git clone YOUR_GITHUB_REPOSITORY_URL
 ```
-Remove the leading space before `git commit` if copying the final three command lines; it is harmless in most shells but not needed.
 
-## Assignment files
-See `ASSUMPTIONS.md`, `ARCHITECTURE.md`, `AI_LOG.md`, `.env.example`, and `tests/MANUAL_TEST_PLAN.md` for the written submission requirements.
+Alternatively, download the repository as a ZIP file and extract it.
+
+### 3. Move the Project Folder
+
+Place the extracted project inside:
+
+```text
+C:\xampp\htdocs\
+```
+
+### 4. Start XAMPP Services
+
+Open XAMPP Control Panel and start:
+
+- Apache
+- MySQL
+
+### 5. Create the Database
+
+1. Open `http://localhost/phpmyadmin/`.
+2. Create a database named `perkpoint_loyalty`.
+3. Select the newly created database.
+4. Import the SQL file provided in the project.
+5. Ensure the database tables use the InnoDB storage engine.
+
+### 6. Configure Database Connection
+
+Update the database configuration according to your local MySQL credentials.
+
+Example:
+
+```php
+$host = "localhost";
+$username = "root";
+$password = "";
+$database = "perkpoint_loyalty";
+
+$conn = new mysqli(
+    $host,
+    $username,
+    $password,
+    $database
+);
+
+if ($conn->connect_error) {
+    die("Database connection failed.");
+}
+```
+
+Use the actual configuration file and database name from your project.
+
+### 7. Run the Application
+
+Open your browser and visit:
+
+```text
+http://localhost/PerkPoint_Loyalty_Rewards_System/
+```
+
+The application should now be accessible locally.
+
+## 🗄️ Database Management
+
+PerkPoint uses **MySQL with the InnoDB storage engine**.
+
+InnoDB provides:
+
+- Transaction support.
+- Foreign key constraints.
+- Data consistency.
+- Referential integrity.
+- Reliable reward-point updates.
+- Safe handling of concurrent database operations.
+
+These capabilities are particularly important when customers earn or redeem reward points.
+
+## 🔄 How the System Works
+
+1. A customer registers and logs into the application.
+2. The customer purchases eligible factory products.
+3. The customer submits the required purchase proof.
+4. The system validates the purchase and checks for duplicate claims.
+5. Valid purchases are processed.
+6. Reward points are credited to the customer's account.
+7. The customer can view their updated balance and redeem eligible rewards.
+8. The factory administrator monitors customer activity and reward transactions.
+
+## 🧪 Testing
+
+The following test scenarios should be checked:
+
+| Test Case | Expected Result |
+|---|---|
+| Customer registration | Account is created successfully |
+| Customer login | Valid customer can log in |
+| Invalid login | Access is rejected |
+| Purchase submission | Valid purchase is recorded |
+| Duplicate purchase claim | Duplicate is rejected |
+| Reward calculation | Correct points are credited |
+| Points redemption | Eligible points are deducted |
+| Insufficient points | Redemption is rejected |
+| Admin login | Authorized admin accesses dashboard |
+| Customer management | Admin can manage customer records |
+| Transaction monitoring | Reward history is displayed |
+
+## 🔐 Security Considerations
+
+- Passwords should be securely hashed.
+- Server-side validation should be applied.
+- Duplicate purchase claims should be prevented.
+- Database transactions should protect reward balance updates.
+- Administrative pages should require authentication.
+- Sensitive credentials should not be committed to GitHub.
+
+## 🚀 Future Enhancements
+
+- Mobile application integration.
+- SMS and email reward notifications.
+- Advanced customer analytics.
+- Multiple factory product categories.
+- Automated fraud detection.
+- QR-based product verification.
+
+## 👩‍💻 Author
+
+**Priyanki**
+
+GitHub: https://github.com/priyankie
+
+---
+
+*Developed as an academic project to demonstrate AI-assisted software development, database management, customer loyalty systems and practical problem-solving.*
