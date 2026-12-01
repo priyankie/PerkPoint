@@ -242,5 +242,3 @@ The following test scenarios should be checked:
 GitHub: https://github.com/priyankie
 
 ---
-
-*Developed as an academic project to demonstrate AI-assisted software development, database management, customer loyalty systems and practical problem-solving.*
